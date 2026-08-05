@@ -86,7 +86,7 @@ export default function Contact() {
                 <FormInput
                   label="Full Name"
                   name="fullName"
-                  placeholder="e.g. Muhammad Ali"
+                  placeholder="e.g. Rahat Ullah"
                   register={register}
                   errors={errors}
                   required
@@ -95,7 +95,7 @@ export default function Contact() {
                   label="Email Address"
                   name="email"
                   type="email"
-                  placeholder="ali@gmail.com"
+                  placeholder="rahatullah.dev@gmail.com"
                   register={register}
                   errors={errors}
                   required
@@ -117,6 +117,7 @@ export default function Contact() {
                   register={register}
                   errors={errors}
                   options={[
+                    { label: 'Peshawar - Hayatabad', value: 'Peshawar - Hayatabad' },
                     { label: 'Karachi - Bahadurabad HQ', value: 'Karachi - Bahadurabad' },
                     { label: 'Karachi - Gulshan-e-Iqbal', value: 'Karachi - Gulshan' },
                     { label: 'Lahore - Johar Town', value: 'Lahore - Johar Town' },

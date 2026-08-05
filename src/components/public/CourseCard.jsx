@@ -21,7 +21,8 @@ export default function CourseCard({ course, onViewDetails, onApply, colorIndex 
     instructor = 'SMIT Faculty',
     badge,
     rating = 4.9,
-    enrolledCount = '10,000+'
+    enrolledCount = '10,000+',
+    thumbnail
   } = course;
 
   const gradients = [
@@ -40,32 +41,60 @@ export default function CourseCard({ course, onViewDetails, onApply, colorIndex 
       className="group flex flex-col bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300"
     >
       {/* Thumbnail Banner */}
-      <div className={`h-40 bg-gradient-to-br ${currentGradient} relative overflow-hidden flex items-center justify-center p-4`}>
-        <div className="absolute inset-0 opacity-15"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)`,
-            backgroundSize: '20px 20px',
-          }}
-        />
-        <BookOpen className="w-16 h-16 text-white/20 transform group-hover:scale-110 transition-transform duration-500" />
-        
-        {/* Category & Badge */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/30 text-white border border-white/20">
-            {category}
-          </span>
-          <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-accent-500 text-slate-900 shadow-xs">
-            {badge || 'FREE'}
-          </span>
-        </div>
+      {thumbnail ? (
+        <div className="h-40 relative overflow-hidden">
+          <img 
+            src={thumbnail} 
+            alt={title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent" />
+          
+          {/* Category & Badge */}
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/30 text-white border border-white/20">
+              {category}
+            </span>
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-accent-500 text-slate-900 shadow-xs">
+              {badge || 'FREE'}
+            </span>
+          </div>
 
-        {/* Level Tag */}
-        <div className="absolute bottom-3 left-3">
-          <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${levelColors[level] || 'bg-white/90 text-slate-900'}`}>
-            {level}
-          </span>
+          {/* Level Tag */}
+          <div className="absolute bottom-3 left-3 z-10">
+            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${levelColors[level] || 'bg-white/90 text-slate-900'}`}>
+              {level}
+            </span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className={`h-40 bg-gradient-to-br ${currentGradient} relative overflow-hidden flex items-center justify-center p-4`}>
+          <div className="absolute inset-0 opacity-15"
+            style={{
+              backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)`,
+              backgroundSize: '20px 20px',
+            }}
+          />
+          <BookOpen className="w-16 h-16 text-white/20 transform group-hover:scale-110 transition-transform duration-500" />
+          
+          {/* Category & Badge */}
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/30 text-white border border-white/20">
+              {category}
+            </span>
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-accent-500 text-slate-900 shadow-xs">
+              {badge || 'FREE'}
+            </span>
+          </div>
+
+          {/* Level Tag */}
+          <div className="absolute bottom-3 left-3">
+            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${levelColors[level] || 'bg-white/90 text-slate-900'}`}>
+              {level}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-5 gap-3">

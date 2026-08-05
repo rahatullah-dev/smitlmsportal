@@ -6,7 +6,17 @@ import { ROUTES } from '../../constants/routes';
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 dark:from-slate-950 dark:via-primary-950 dark:to-slate-900 min-h-[92vh] flex items-center">
+    <section className="relative overflow-hidden min-h-[92vh] flex items-center">
+      
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0">
+        <img 
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1920"
+          alt="SMIT Campus Students"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/90 to-primary-800/85" />
+      </div>
 
       {/* Animated Background Shapes */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

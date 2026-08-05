@@ -4,7 +4,7 @@ import { Linkedin, Star, Award, CheckCircle2 } from 'lucide-react';
 import { cardReveal } from '../../animations/motionVariants';
 
 export default function TrainerCard({ trainer, colorIndex = 0 }) {
-  const { name, role, track, experience, bio, avatar, skills = [] } = trainer;
+  const { name, role, track, experience, bio, avatar, coverImage, skills = [] } = trainer;
 
   const gradients = [
     'from-primary-700 to-secondary-600',
@@ -19,27 +19,56 @@ export default function TrainerCard({ trainer, colorIndex = 0 }) {
       className="group bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col text-center"
     >
       {/* Background Cover */}
-      <div className={`h-28 bg-gradient-to-br ${gradients[colorIndex % gradients.length]} relative flex items-end justify-center`}>
-        <div className="absolute inset-0 opacity-15"
-          style={{
-            backgroundImage: `radial-gradient(circle, white 1px, transparent 1px)`,
-            backgroundSize: '16px 16px',
-          }}
-        />
-        {/* Avatar Container */}
-        <div className="relative w-20 h-20 rounded-2xl border-4 border-white dark:border-slate-800 translate-y-10 shadow-lg overflow-hidden bg-slate-900 z-10">
-          {avatar ? (
-            <img src={avatar} alt={name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-white font-extrabold text-2xl bg-primary-600">
-              {name.charAt(0)}
-            </div>
-          )}
+      {coverImage ? (
+        <div className="h-32 relative flex items-end justify-center overflow-hidden">
+          <img 
+            src={coverImage} 
+            alt={`${name} cover`}
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-900/60 to-slate-900/80" />
+          {/* Avatar Container - Larger and Better Positioned */}
+          <div className="relative w-28 h-28 rounded-2xl border-4 border-white dark:border-slate-800 translate-y-14 shadow-xl overflow-hidden bg-white dark:bg-slate-900 z-10">
+            {avatar ? (
+              <img 
+                src={avatar} 
+                alt={name} 
+                className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300" 
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-white font-extrabold text-3xl bg-primary-600">
+                {name.charAt(0)}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className={`h-32 bg-gradient-to-br ${gradients[colorIndex % gradients.length]} relative flex items-end justify-center`}>
+          <div className="absolute inset-0 opacity-15"
+            style={{
+              backgroundImage: `radial-gradient(circle, white 1px, transparent 1px)`,
+              backgroundSize: '16px 16px',
+            }}
+          />
+          {/* Avatar Container - Larger and Better Positioned */}
+          <div className="relative w-28 h-28 rounded-2xl border-4 border-white dark:border-slate-800 translate-y-14 shadow-xl overflow-hidden bg-white dark:bg-slate-900 z-10">
+            {avatar ? (
+              <img 
+                src={avatar} 
+                alt={name} 
+                className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300" 
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-white font-extrabold text-3xl bg-primary-600">
+                {name.charAt(0)}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
-      {/* Info Body */}
-      <div className="pt-12 pb-6 px-5 flex-1 flex flex-col items-center justify-between space-y-3">
+      {/* Info Body - Adjusted padding for larger avatar */}
+      <div className="pt-16 pb-6 px-5 flex-1 flex flex-col items-center justify-between space-y-3">
         <div>
           <span className="inline-block px-2.5 py-0.5 rounded-full bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-secondary-400 text-[10px] font-bold border border-primary-200 dark:border-primary-800 mb-1">
             {track}

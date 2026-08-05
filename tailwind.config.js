@@ -8,63 +8,53 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Phase 1 SMIT Brand Tokens (preserved)
-        smit: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#00A651',
-          600: '#008837',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          dark: '#0B132B',
-          surface: '#1E293B',
-        },
-        brand: {
-          blue: '#1A73E8',
-          gold: '#F59E0B',
-          accent: '#06B6D4',
-        },
-        // Phase 2 Premium Color Palette
+        // SMIT Official Brand Colors - LOCKED (Do NOT modify)
         primary: {
-          50: '#e0f2f1',
-          100: '#b2dfdb',
-          200: '#80cbc4',
-          300: '#4db6ac',
-          400: '#26a69a',
-          500: '#00695C', // Deep Teal Primary
-          600: '#00796B',
-          700: '#00897B',
-          800: '#00695C',
-          900: '#004D40',
-          DEFAULT: '#00695C',
+          50: '#E3F2FD',
+          100: '#BBDEFB',
+          200: '#90CAF9',
+          300: '#64B5F6',
+          400: '#42A5F5',
+          500: '#1E5AA8', // Primary Blue
+          600: '#3B7DD8', // Primary Blue Light
+          700: '#154080', // Primary Blue Dark
+          800: '#0D2F5E',
+          900: '#071D3D',
+          DEFAULT: '#1E5AA8',
+          light: '#3B7DD8',
+          dark: '#154080',
         },
         secondary: {
-          50: '#e0faf7',
-          100: '#b2f5ed',
-          200: '#80f0e3',
-          300: '#4debd8',
-          400: '#26e7d0',
-          500: '#00BFA5', // Bright Teal Secondary
-          600: '#00AC93',
-          700: '#009982',
-          800: '#008670',
-          DEFAULT: '#00BFA5',
+          50: '#F1F8E9',
+          100: '#DCEDC8',
+          200: '#C5E1A5',
+          300: '#AED581',
+          400: '#9CCC65', // Secondary Green Light
+          500: '#7CB342', // Secondary Green
+          600: '#689F38',
+          700: '#558B2F', // Secondary Green Dark
+          800: '#33691E',
+          900: '#1B5E20',
+          DEFAULT: '#7CB342',
+          light: '#9CCC65',
+          dark: '#558B2F',
         },
+        surface: {
+          light: '#F5F7FA', // Surface Light (section backgrounds)
+          dark: '#111111',  // Surface Dark (footer)
+          DEFAULT: '#FFFFFF',
+        },
+        body: {
+          text: '#6B7280', // Body text grey
+        },
+        // Preserved for backward compatibility with existing code
         accent: {
-          50: '#fff8e1',
-          100: '#ffecb3',
-          200: '#ffe082',
-          300: '#ffd54f',
-          400: '#ffca28',
-          500: '#FFC107', // Amber Gold Accent
-          600: '#FFB300',
-          700: '#FFA000',
-          800: '#FF8F00',
-          DEFAULT: '#FFC107',
+          500: '#7CB342',
+          DEFAULT: '#7CB342',
+        },
+        smit: {
+          500: '#7CB342',
+          DEFAULT: '#7CB342',
         },
       },
       fontFamily: {
@@ -85,10 +75,10 @@ export default {
         '4xl': '2rem',
       },
       backgroundImage: {
-        'gradient-primary': 'linear-gradient(135deg, #00695C 0%, #00BFA5 100%)',
-        'gradient-hero': 'linear-gradient(135deg, #00695C 0%, #004D40 50%, #00BFA5 100%)',
-        'gradient-accent': 'linear-gradient(135deg, #FFC107 0%, #FF8F00 100%)',
-        'gradient-surface': 'linear-gradient(180deg, #F8FAFC 0%, #E8F5E9 100%)',
+        'gradient-primary': 'linear-gradient(90deg, #1E5AA8 0%, #7CB342 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #1E5AA8 0%, #154080 50%, #7CB342 100%)',
+        'gradient-accent': 'linear-gradient(90deg, #7CB342 0%, #9CCC65 100%)',
+        'gradient-surface': 'linear-gradient(180deg, #F5F7FA 0%, #FFFFFF 100%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

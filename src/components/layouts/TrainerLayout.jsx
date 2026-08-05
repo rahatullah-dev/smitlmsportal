@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from '../common/layout/Sidebar';
 import Topbar from '../common/layout/Topbar';
+import Breadcrumb from '../common/layout/Breadcrumb';
 import PageTransition from '../common/layout/PageTransition';
 import { ROLES } from '../../constants/roles';
 
@@ -17,7 +18,8 @@ export default function TrainerLayout() {
       />
       <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
         <Topbar portalTitle="Trainer Management Console" />
-        <main className="flex-1 p-6 md:p-8">
+        <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+          <Breadcrumb />
           <PageTransition>
             <Outlet />
           </PageTransition>

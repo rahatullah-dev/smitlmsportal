@@ -15,6 +15,7 @@ export const mockEvents = [
     organizer: 'SMIT Innovation & Tech Lab',
     badge: 'Flagship Event',
     speaker: 'Industry Tech Leaders & Alumni',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800',
     summary: 'A 48-hour continuous coding marathon where SMIT students build solutions for real-world social and business challenges in AI, Web3, and FinTech.',
     description: 'Join over 1,500 talented developers, designers, and innovators competing for grand prize pools, mentorship from top software houses, and immediate job placement opportunities. Mentors from Google Developers, System Limited, and Folio3 will be on ground.',
     agenda: [
@@ -37,6 +38,7 @@ export const mockEvents = [
     organizer: 'SMIT AI Faculty',
     badge: 'Free Registration',
     speaker: 'Dr. Zeeshan Ali (Head of AI @ SMIT)',
+    image: 'https://images.unsplash.com/photo-1591453089816-0fbb971b454c?auto=format&fit=crop&q=80&w=800',
     summary: 'Hands-on practical session covering prompt engineering, building AI Agents with LangChain, and deploying automated workflows.',
     description: 'Dive deep into modern Generative AI technologies. Learn how to connect LLMs with custom enterprise datasets using Retrieval-Augmented Generation (RAG) and automate business tasks using multi-agent systems.',
     agenda: [
@@ -58,6 +60,7 @@ export const mockEvents = [
     organizer: 'SMIT Placement Department',
     badge: 'Job Fair',
     speaker: 'HR Heads from 80+ Tech Companies',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=800',
     summary: 'Connect directly with top software companies, IT firms, and startups actively recruiting SMIT graduates.',
     description: 'Over 80 leading IT companies including Systems Limited, 10Pointers, Contour Software, and 10Pearls will host live on-the-spot interviews for MERN stack, Python, Flutter, and Graphic Design positions.',
     agenda: [
@@ -80,6 +83,7 @@ export const mockEvents = [
     organizer: 'SMIT Women Empowerment Wing',
     badge: 'Inspiring',
     speaker: 'Female Leaders from Tech Ecosystem',
+    image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800',
     summary: 'Empowering female tech enthusiasts with guidance on securing remote freelance contracts and tech careers.',
     description: 'Inspiring stories, career guidance, and practical workshops led by successful women developers and tech CEOs in Pakistan.',
     agenda: [

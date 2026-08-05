@@ -51,11 +51,16 @@ export default function Home() {
   const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [applyCourseTitle, setApplyCourseTitle] = useState('');
+  const [courseFilter, setCourseFilter] = useState('All');
 
   const handleOpenApplyModal = (course = null) => {
     if (course) setApplyCourseTitle(course.title);
     setIsApplyModalOpen(true);
   };
+
+  const filteredCourses = courseFilter === 'All' 
+    ? mockCourses 
+    : mockCourses.filter(course => course.category === courseFilter);
 
   return (
     <div className="space-y-20 pb-20 overflow-x-hidden">
@@ -63,7 +68,36 @@ export default function Home() {
       {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Statistics Bar */}
+      {/* 2. Quick Category Access Icons */}
+      <Container>
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-4 -mt-16 relative z-10">
+          {[
+            { icon: '💻', label: 'Web Development', link: '/courses#web', color: 'from-blue-500 to-cyan-500' },
+            { icon: '📱', label: 'Mobile Apps', link: '/courses#mobile', color: 'from-purple-500 to-pink-500' },
+            { icon: '🤖', label: 'AI & ML', link: '/courses#ai', color: 'from-green-500 to-emerald-500' },
+            { icon: '🔒', label: 'Cyber Security', link: '/courses#security', color: 'from-red-500 to-orange-500' },
+            { icon: '☁️', label: 'Cloud & DevOps', link: '/courses#cloud', color: 'from-indigo-500 to-blue-500' },
+            { icon: '🎨', label: 'UI/UX Design', link: '/courses#design', color: 'from-yellow-500 to-amber-500' }
+          ].map((cat) => (
+            <Link key={cat.label} to={cat.link}>
+              <motion.div
+                whileHover={{ y: -4, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 text-center shadow-lg hover:shadow-xl transition-all cursor-pointer border border-slate-100 dark:border-slate-700 group"
+              >
+                <div className={`text-3xl sm:text-4xl mb-2 inline-block p-2 rounded-xl bg-gradient-to-br ${cat.color} bg-opacity-10`}>
+                  {cat.icon}
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-secondary-400 transition-colors">
+                  {cat.label}
+                </div>
+              </motion.div>
+            </Link>
+          ))}
+        </div>
+      </Container>
+
+      {/* 3. Statistics Bar */}
       <Container>
         <StatsBar />
       </Container>
@@ -173,17 +207,53 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockCourses.slice(0, 3).map((course, idx) => (
-              <CourseCard
-                key={course.id}
-                course={course}
-                colorIndex={idx}
-                onViewDetails={(item) => setSelectedCourse(item)}
-                onApply={(item) => handleOpenApplyModal(item)}
-              />
+          {/* Course Category Filter Tabs */}
+          <div className="flex flex-wrap gap-2 mb-8 justify-center">
+            {['All', 'Software Development', 'AI & Data Science', 'Cyber Security', 'Cloud & DevOps', 'Design & Creative'].map((category) => (
+              <button
+                key={category}
+                onClick={() => setCourseFilter(category)}
+                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
+                  courseFilter === category
+                    ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary-600 hover:text-primary-600'
+                }`}
+              >
+                {category}
+              </button>
             ))}
           </div>
+
+          <motion.div 
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {filteredCourses.slice(0, 6).map((course, idx) => (
+              <motion.div
+                key={course.id}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+              >
+                <CourseCard
+                  course={course}
+                  colorIndex={idx}
+                  onViewDetails={(item) => setSelectedCourse(item)}
+                  onApply={(item) => handleOpenApplyModal(item)}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {filteredCourses.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-slate-500 dark:text-slate-400 text-lg">
+                No courses found in this category.
+              </p>
+            </div>
+          )}
         </Container>
       </section>
 
@@ -247,6 +317,55 @@ export default function Home() {
           ))}
         </div>
       </Container>
+
+      {/* 8.5 Hiring Partners / Companies Section */}
+      <section className="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/60 dark:border-slate-800">
+        <Container>
+          <SectionTitle
+            title="Our Students Work At"
+            subtitle="SMIT graduates are hired by Pakistan's top technology companies and startups"
+            badge="Hiring Partners"
+            centered
+          />
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 my-10">
+            {[
+              { name: 'Systems Limited', logo: '🏢' },
+              { name: '10Pearls', logo: '💎' },
+              { name: 'Folio3 Software', logo: '📊' },
+              { name: 'Contour Software', logo: '📈' },
+              { name: 'Netsol Technologies', logo: '🌐' },
+              { name: 'Arbisoft', logo: '⚡' }
+            ].map((company) => (
+              <motion.div
+                key={company.name}
+                whileHover={{ y: -4, scale: 1.05 }}
+                className="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center gap-3 border border-slate-200 dark:border-slate-700 group"
+              >
+                <div className="text-4xl opacity-60 group-hover:opacity-100 transition-opacity">
+                  {company.logo}
+                </div>
+                <div className="text-slate-700 dark:text-slate-300 font-bold text-xs text-center">
+                  {company.name}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+              <strong className="text-primary-600 dark:text-secondary-400">80+</strong> tech companies actively recruit from SMIT
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {['Remote Work', 'Freelancing', 'Full-Time Jobs', 'Internships', 'Startups'].map((tag) => (
+                <span key={tag} className="px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-secondary-400 text-xs font-semibold border border-primary-200 dark:border-primary-800">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
 
       {/* 9. Latest Events */}
       <section className="py-12 bg-slate-100/60 dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800">
